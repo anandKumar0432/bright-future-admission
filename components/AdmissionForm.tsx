@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { admissionCourseOptions, siteConfig } from "@/lib/site-data";
+import { createEnquiry } from "@/lib/admin-api";
 
 type FormData = {
   name: string;
@@ -25,6 +26,7 @@ export default function AdmissionForm() {
   const [form, setForm] = useState<FormData>(initial);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -60,29 +62,32 @@ export default function AdmissionForm() {
     return true;
   }
 
-  function buildMessage() {
-    return [
-      "🎓 *New Admission Inquiry*",
-      "",
-      `*Name:* ${form.name.trim()}`,
-      `*Mobile:* ${form.mobile.trim()}`,
-      `*Email:* ${form.email.trim()}`,
-      `*Aadhaar:* ${form.aadhaar.replace(/\s/g, "")}`,
-      `*Course:* ${form.course}`,
-      `*City:* ${form.city.trim()}`,
-      "",
-      "Sent via bright career admission website",
-    ].join("\n");
-  }
-
-  function handleWhatsAppSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!validate()) return;
 
-    const url = `https://wa.me/${siteConfig.whatsappPhone}?text=${encodeURIComponent(buildMessage())}`;
-    window.open(url, "_blank");
-    setSubmitted(true);
-    setForm(initial);
+    setSubmitting(true);
+
+    try {
+      await createEnquiry({
+        fullName: form.name.trim(),
+        mobileNumber: form.mobile.trim(),
+        email: form.email.trim().toLowerCase(),
+        aadhaarNumber: form.aadhaar.replace(/\s/g, ""),
+        courseInterestedIn: form.course,
+        city: form.city.trim(),
+      });
+      setSubmitted(true);
+      setForm(initial);
+    } catch (submitError) {
+      setError(
+        submitError instanceof Error
+          ? `We couldn't save your enquiry. ${submitError.message}`
+          : "We couldn't save your enquiry. Please try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   if (submitted) {
@@ -91,9 +96,9 @@ export default function AdmissionForm() {
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl">
           ✓
         </div>
-        <h3 className="text-lg font-bold text-green-800">Inquiry Sent!</h3>
+        <h3 className="text-lg font-bold text-green-800">Enquiry submitted!</h3>
         <p className="mt-2 text-sm text-green-700">
-          Your details were shared on WhatsApp. Our team will contact you shortly.
+          Your details have been recorded. Our counsellors will contact you shortly.
         </p>
         <button
           type="button"
@@ -107,7 +112,7 @@ export default function AdmissionForm() {
   }
 
   return (
-    <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Full Name" htmlFor="name" required>
           <input
@@ -201,9 +206,10 @@ export default function AdmissionForm() {
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="submit"
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white transition hover:brightness-95"
+          disabled={submitting}
+          className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Submit via WhatsApp
+          {submitting ? "Submitting…" : "Submit Enquiry"}
         </button>
         <a
           href={`tel:+91${siteConfig.primaryPhone}`}
@@ -214,7 +220,7 @@ export default function AdmissionForm() {
       </div>
 
       <p className="text-center text-xs text-muted">
-        By submitting, your inquiry opens in WhatsApp — no account needed.
+        Your details will be shared with our counsellors for admission guidance.
       </p>
     </form>
   );

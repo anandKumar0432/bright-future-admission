@@ -303,6 +303,12 @@ export default function Home() {
                 >
                   Contact Us
                 </Link>
+                <Link
+                  href="/admin/login"
+                  className="rounded-xl border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-red-100 transition hover:border-white/50 hover:bg-white/15 hover:text-white"
+                >
+                  Admin Login
+                </Link>
               </div>
               <p className="mt-6 text-sm text-red-100">
                 📞 {siteConfig.phones.join(" · ")}

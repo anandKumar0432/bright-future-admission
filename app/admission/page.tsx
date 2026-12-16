@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, createPageMetadata, faqJsonLd } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Apply Now — Admission Form",
   description:
-    "Apply for admission in B.Tech, nursing, pharmacy, MBA, polytechnic & paramedical courses. Free inquiry form — submit via WhatsApp. bright career admission, Patna & Nawada.",
+    "Apply for admission in B.Tech, nursing, pharmacy, MBA, polytechnic & paramedical courses. Submit a free online enquiry. bright career admission, Patna & Nawada.",
   path: "/admission",
   keywords: [
     "admission form Bihar",
@@ -30,7 +30,7 @@ const admissionFaqs = [
   {
     question: "How do I submit the admission form?",
     answer:
-      "Fill in your name, mobile number, course, and city on our form. It opens WhatsApp with your details pre-filled so our team can respond quickly.",
+      "Fill in your details and submit the form. Our counsellors will review your enquiry and contact you.",
   },
   {
     question: "Which courses can I apply for?",
@@ -53,7 +53,7 @@ export default function AdmissionPage() {
       />
       <PageHero
         title="Admission Form"
-        subtitle="Fill in your details below. Your inquiry will be sent directly to our counsellors via WhatsApp for a quick response."
+        subtitle="Fill in your details below and submit your enquiry. Our counsellors will contact you soon."
         subtitleHi="सभी प्रकार का एडमिशन के लिए संपर्क करें"
         breadcrumbItems={[
           { label: "Home", href: "/" },
@@ -97,7 +97,7 @@ export default function AdmissionPage() {
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red text-xs font-bold text-white">
                       1
                     </span>
-                    Submit your details via WhatsApp
+                    Submit your enquiry
                   </li>
                   <li className="flex gap-3">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-red text-xs font-bold text-white">

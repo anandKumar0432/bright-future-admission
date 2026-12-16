@@ -50,10 +50,10 @@ export default function Header() {
             Call Now
           </a>
           <Link
-            href="/admission"
+            href="/admin/login"
             className="rounded-lg bg-brand-red px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-red-dark"
           >
-            Apply Now
+            Admin Login
           </Link>
         </div>
 
@@ -99,11 +99,11 @@ export default function Header() {
               Call {siteConfig.primaryPhone}
             </a>
             <Link
-              href="/admission"
+              href="/admin/login"
               onClick={() => setOpen(false)}
               className="rounded-lg bg-brand-red py-2.5 text-center text-sm font-semibold text-white"
             >
-              Apply Now
+              Admin Login
             </Link>
           </div>
         </div>

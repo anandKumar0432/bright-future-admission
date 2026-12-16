@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Devanagari, Poppins } from "next/font/google";
-import Footer from "@/components/Footer";
-import FloatingContact from "@/components/FloatingContact";
-import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
+import SiteChrome from "@/components/SiteChrome";
 import {
   getRootMetadata,
   localBusinessJsonLd,
@@ -40,10 +38,7 @@ export default function RootLayout({
         <JsonLd
           data={[organizationJsonLd(), websiteJsonLd(), localBusinessJsonLd()]}
         />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingContact />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );
